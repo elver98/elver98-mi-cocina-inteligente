@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#244f3b" />
+  <title>Mi Cocina Inteligente</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600;700&display=swap">
+</head>
+<body>
+  <section id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="brand-icon">🥑</div><p class="eyebrow">MI COCINA FAMILIAR</p>
+      <h1>Bienvenido a Mi Cocina Inteligente</h1>
+      <p class="muted">Inicia sesión con el correo y la contraseña que te asignaron.</p>
+      <form id="loginForm" class="auth-form">
+        <label>Correo electrónico<input id="loginEmail" type="email" autocomplete="username" required placeholder="tu@correo.com"></label>
+        <label>Contraseña<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></label>
+        <button class="primary" type="submit">Iniciar sesión</button>
+      </form>
+      <p id="authMessage" class="muted" role="status"></p>
+    </div>
+  </section>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">🥑</span><div><strong>Mi Cocina Inteligente</strong><small>Organiza tus comidas sin complicarte</small></div></div>
+    <div class="status"><span class="dot"></span><span id="storageStatus">Conectando…</span><button id="logoutBtn" class="text-btn hidden" type="button">Cerrar sesión</button></div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">MI COCINA</div>
+      <button class="nav-btn active" data-view="dashboard">🏡 <span>Inicio</span></button>
+      <button class="nav-btn" data-view="recipes">📖 <span>Mis recetas</span></button>
+      <button class="nav-btn" data-view="menu">📅 <span>Menú semanal</span></button>
+      <button class="nav-btn" data-view="shopping">🛒 <span>Listado de ingredientes</span></button>
+      <div class="sidebar-note"><span>✨</span><p>Una cocina organizada empieza con un buen plan.</p></div>
+    </aside>
+    <main class="main">
+      <section id="dashboard" class="view active">
+        <div class="hero">
+          <div class="hero-copy"><p class="eyebrow">BIENVENIDO A TU COCINA</p><h1>¿Qué vamos a cocinar esta semana?</h1><p>Guarda tus recetas, organiza lo que tienes y deja que el menú tome forma.</p>
+          <button class="primary" data-go="menu">Crear menú semanal <span>→</span></button>
+          <div class="hero-sticker">🥬 Fresco y organizado</div></div>
+          <div class="hero-art"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=90" alt="Mesa con alimentos frescos y coloridos" /></div>
+        </div>
+        <div class="stats">
+          <article class="stat-card"><span>📚</span><div><strong id="recipeCount">0</strong><small>Recetas guardadas</small></div></article>
+          <article class="stat-card"><span>📆</span><div><strong id="menuCount">0</strong><small>Comidas planificadas</small></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">PARA EMPEZAR</p><h2>Tu espacio de cocina</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="recipes"><span>➕</span><b>Agregar una receta</b><small>Guarda ingredientes y el enlace del video.</small><i>Crear receta <strong>→</strong></i></button>
+          <button class="quick-card" data-go="menu"><span>🗓️</span><b>Planificar la semana</b><small>Organiza desayunos, almuerzos y cenas.</small><i>Ir al menú <strong>→</strong></i></button>
+          <button class="quick-card" data-go="shopping"><span>🧺</span><b>Lista de ingredientes</b><small>Revisa cada plato y marca lo que ya tienes.</small><i>Ver ingredientes <strong>→</strong></i></button>
+        </div>
+      </section>
+
+      <section id="recipes" class="view">
+        <div class="section-heading"><div><p class="eyebrow">TU LIBRO DE COCINA</p><h1>Mis recetas</h1><p class="muted">Guarda recetas manualmente y conserva el enlace al video original.</p></div><button class="primary" id="newRecipeBtn">＋ Nueva receta</button></div>
+        <div class="panel tk-box">
+          <b>Extraer receta de un video</b>
+          <label>Enlace del video<input id="tkUrl" type="url" placeholder="Enlace de YouTube o TikTok"></label>
+          <button type="button" class="primary" id="extractBtn">Extraer receta</button>
+          <p class="muted" id="tkMsg" role="status"></p>
+        </div>
+        <div class="panel import-bar">
+          <div><b>Protección de tus recetas</b><p class="muted">Se crea un historial automático en este navegador. Descarga periódicamente una copia JSON para guardarla fuera del computador.</p></div>
+          <div class="import-actions"><button type="button" class="secondary" id="backupDownloadBtn">Descargar respaldo completo</button><button type="button" class="secondary" id="backupRestoreBtn">Restaurar respaldo</button><input type="file" id="backupRestoreInput" accept=".json,application/json" hidden></div>
+        </div>
+        <div class="panel import-bar">
+          <div><b>Carga masiva desde Excel</b><p class="muted">Descarga la plantilla, llénala y súbela. Verás los cambios antes de guardarlos.</p></div>
+          <div class="import-actions"><button type="button" class="secondary" id="templateBtn">Descargar plantilla</button><button type="button" class="secondary" id="exportBtn">Descargar mis platos</button><button type="button" class="primary" id="importBtn">Subir Excel</button><input type="file" id="importFile" accept=".xlsx" hidden></div>
+        </div>
+        <div id="importPreview" class="panel hidden"></div>
+        <div id="recipeFormWrap" class="panel hidden">
+          <h2 id="recipeFormTitle">Agregar receta</h2>
+          <form id="recipeForm" class="form-grid">
+            <label>Nombre de la receta<input id="rName" required placeholder="Ej. Pollo en salsa" /></label>
+            <label>Tipo de comida<select id="rCategory"><option>Desayuno</option><option>Almuerzo</option><option>Cena</option><option>Postre</option><option>Otro</option></select></label>
+            <label>Porciones base<input id="rServings" type="number" min="1" value="2" required /></label>
+            <label>Tiempo (minutos)<input id="rTime" type="number" min="0" placeholder="30" /></label>
+            <label class="full">Imagen de la receta (URL opcional)<input id="rImage" type="url" placeholder="https://... (pega el enlace de una foto)" /></label>
+            <label class="full">Enlace del video o publicación<input id="rUrl" type="url" placeholder="https://www.tiktok.com/..." /></label>
+            <label class="full">Ingredientes (uno por línea: ingrediente - cantidad - unidad)<textarea id="rIngredients" rows="5" placeholder="Arroz - 1 - taza&#10;Pollo - 500 - gramos&#10;Tomate - 2 - unidades"></textarea></label>
+            <label class="full">Preparación (un paso o viñeta por línea)<textarea id="rSteps" rows="7" placeholder="• Lava y corta los ingredientes.&#10;• Calienta una sartén y agrega...&#10;• Cocina hasta que esté listo."></textarea></label>
+            <div class="form-actions full"><button type="button" class="secondary" id="cancelRecipe">Cancelar</button><button class="primary" type="submit">Guardar receta</button></div>
+          </form>
+          <p class="hint">Nota: pegar un enlace conserva la referencia al video. La extracción automática de ingredientes desde redes sociales se incorporará en una fase posterior, porque algunas plataformas restringen el acceso a sus publicaciones.</p>
+        </div>
+        <div class="toolbar"><input id="recipeSearch" placeholder="Buscar una receta..." /><select id="recipeFilter"><option value="">Todas las categorías</option><option>Desayuno</option><option>Almuerzo</option><option>Cena</option><option>Postre</option><option>Otro</option></select></div>
+        <div id="recipeList" class="recipe-grid"></div>
+      </section>
+
+      <section id="menu" class="view">
+        <div class="section-heading"><div><p class="eyebrow">PLANIFICA CON ANTICIPACIÓN</p><h1>Menú semanal</h1><p class="muted">Organiza las comidas de lunes a domingo según el número de personas.</p></div></div>
+        <div class="panel menu-controls">
+          <label>¿Para cuántas personas cocinarás?<input id="peopleCount" type="number" min="1" max="30" value="2" /></label>
+          <div class="date-navigation"><button type="button" class="date-arrow" id="prevWeek" aria-label="Semana anterior">←</button><label>Semana que comienza<input id="weekStart" type="date" /></label><button type="button" class="date-arrow" id="nextWeek" aria-label="Semana siguiente">→</button></div>
+        </div>
+        <div id="menuNotice" class="hint"></div>
+        <div id="dayPicker" class="day-picker" aria-label="Seleccionar día"></div>
+        <div id="weeklyMenu" class="menu-day-content"></div>
+      </section>
+
+      <section id="shopping" class="view">
+        <div class="section-heading"><div><p class="eyebrow">ANTES DE IR A LA TIENDA</p><h1>Listado de ingredientes</h1><p class="muted">Aquí aparecen todos los platos programados para el día. Puedes ver los ingredientes juntos o filtrar por plato.</p></div><button class="primary" id="refreshShopping">Actualizar lista</button></div>
+        <div class="panel ingredient-controls"><label>Plato<select id="shoppingDish"><option value="">Cargando platos…</option></select></label><p id="shoppingDate" class="muted"></p><div id="shoppingProgress" class="progress-summary"></div></div><div id="shoppingList" class="panel list-panel"></div>
+      </section>
+      <footer>Mi Cocina Inteligente · Tus recetas, tu familia, tu semana. 💚</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/supabase-config.js"></script>
+  <script src="/vendor/exceljs.min.js"></script>
+  <script src="/app.js"></script>
+  <script src="/import.js"></script>
+  <script src="/extract.js"></script>
+</body>
+</html>
