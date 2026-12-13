@@ -1,0 +1,16 @@
+{
+  "name": "mi-cocina-inteligente",
+  "version": "1.7.0",
+  "private": true,
+  "description": "Mi Cocina Inteligente con autenticación familiar y sincronización Supabase",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check extraer.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "googleapis": "^144.0.0"
+  }
+}
